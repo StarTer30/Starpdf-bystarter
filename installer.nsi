@@ -9,11 +9,11 @@ InstallDir "$LOCALAPPDATA\Programs\Star PDF"
 SetCompressor /SOLID lzma
 SetCompressorDictSize 64
 BrandingText "Star PDF by StarTer"
-VIProductVersion 1.3.1.0
+VIProductVersion 1.4.0.0
 VIAddVersionKey "ProductName" "Star PDF"
 VIAddVersionKey "CompanyName" "StarTer"
 VIAddVersionKey "FileDescription" "Star PDF Setup"
-VIAddVersionKey "FileVersion" "1.3.1"
+VIAddVersionKey "FileVersion" "1.4.0"
 VIAddVersionKey "LegalCopyright" "StarTer"
 !define MUI_ICON "build/icon.ico"
 !define MUI_UNICON "build/icon.ico"
@@ -30,12 +30,12 @@ Section
   File /r "dist/win-unpacked/*.*"
   ; Nama file ikon memuat versi, supaya Windows tidak memakai ikon lama dari cache
   Delete "$INSTDIR\ikon-*.ico"
-  File "/oname=ikon-1.3.1.ico" "build/icon.ico"
+  File "/oname=ikon-1.4.0.ico" "build/icon.ico"
   WriteUninstaller "$INSTDIR\Hapus Star PDF.exe"
-  CreateShortcut "$SMPROGRAMS\Star PDF.lnk" "$INSTDIR\Star PDF.exe" "" "$INSTDIR\ikon-1.3.1.ico"
-  CreateShortcut "$DESKTOP\Star PDF.lnk" "$INSTDIR\Star PDF.exe" "" "$INSTDIR\ikon-1.3.1.ico"
+  CreateShortcut "$SMPROGRAMS\Star PDF.lnk" "$INSTDIR\Star PDF.exe" "" "$INSTDIR\ikon-1.4.0.ico"
+  CreateShortcut "$DESKTOP\Star PDF.lnk" "$INSTDIR\Star PDF.exe" "" "$INSTDIR\ikon-1.4.0.ico"
   WriteRegStr HKCU "${REG}" "DisplayName" "Star PDF"
-  WriteRegStr HKCU "${REG}" "DisplayVersion" "1.3.1"
+  WriteRegStr HKCU "${REG}" "DisplayVersion" "1.4.0"
   WriteRegStr HKCU "${REG}" "Publisher" "StarTer"
   WriteRegStr HKCU "${REG}" "DisplayIcon" "$INSTDIR\Star PDF.exe"
   WriteRegStr HKCU "${REG}" "UninstallString" '"$INSTDIR\Hapus Star PDF.exe"'
