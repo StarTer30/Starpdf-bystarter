@@ -1,0 +1,11 @@
+{
+  "name": "star-pdf", "productName": "Star PDF", "version": "1.3.0",
+  "description": "Alat PDF offline: gabung, pisah, edit, konversi, kompres", "author": "StarTer", "private": true, "main": "main.js",
+  "scripts": { "start": "electron .", "build": "electron-builder --win dir --x64 && makensis installer.nsi" },
+  "devDependencies": { "electron": "45.8.2", "electron-builder": "^26.0.0" },
+  "build": {
+    "appId": "com.starter.starpdf", "files": ["main.js", "app/**", "build/icon.png"], "electronLanguages": ["id", "en-US"],
+    "win": { "target": "dir", "icon": "build/icon.ico" },
+    "publish": null
+  }
+}

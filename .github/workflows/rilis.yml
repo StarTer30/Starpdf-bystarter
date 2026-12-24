@@ -1,0 +1,29 @@
+# Setiap perubahan di main: rakit installer Windows lalu taruh di halaman Releases
+name: Rilis
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  rakit:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends nsis
+      - run: npm ci
+      - run: npm run build
+      - name: Taruh di Releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          V="v$(node -p "require('./package.json').version")"
+          if gh release view "$V" >/dev/null 2>&1; then
+            gh release upload "$V" dist/Star-PDF-Setup.exe --clobber
+          else
+            gh release create "$V" dist/Star-PDF-Setup.exe --target "$GITHUB_SHA" --title "Star PDF $V" --notes "Unduh Star-PDF-Setup.exe lalu klik dua kali. Untuk Windows 64-bit."
+          fi
