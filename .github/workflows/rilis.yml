@@ -3,6 +3,7 @@ name: Rilis
 on:
   push:
     branches: [main]
+    paths-ignore: ['docs/**', 'README.md', '.github/**'] # versi web tidak perlu merakit ulang installer
   workflow_dispatch:
 permissions:
   contents: write
